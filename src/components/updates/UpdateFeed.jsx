@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Star } from 'lucide-react';
 import { formatDateTime } from '../../utils/quizFormat';
 import { getErrorMessage } from '../../utils/errors';
 import { Card } from '../ui/Card';
@@ -58,7 +57,10 @@ export function UpdateFeed({ items, total, status, onMarkAll }) {
                   to={item.to}
                   className="flex items-start gap-3 rounded-2xl border border-ink-900/8 bg-sand-50 px-3 py-2.5 transition hover:border-red-200"
                 >
-                  <Star className="mt-0.5 h-4 w-4 shrink-0 fill-red-600 text-red-600" aria-hidden />
+                  <span
+                    className="mt-1 h-3.5 w-3.5 shrink-0 rounded-full bg-gradient-to-b from-yellow-200 to-orange-400 shadow-[0_0_0_2px_rgba(253,224,71,0.8)]"
+                    aria-hidden
+                  />
                   <span className="min-w-0">
                     <span className="block truncate font-semibold text-ink-900">{item.title}</span>
                     <span className="mt-0.5 block text-xs text-ink-900/55">
@@ -74,7 +76,7 @@ export function UpdateFeed({ items, total, status, onMarkAll }) {
 
         {total > items.length ? (
           <p className="mt-3 text-xs text-ink-900/55">
-            Showing the latest {items.length} of {total}. The stars on each section include the rest.
+            Showing the latest {items.length} of {total}. The rounds on each section include the rest.
           </p>
         ) : null}
         {markError ? <p className="mt-2 text-sm text-red-700">{markError}</p> : null}

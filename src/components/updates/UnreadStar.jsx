@@ -1,18 +1,17 @@
-import { Star } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 export function UnreadStar({ count, className }) {
   const label = count > 99 ? '99+' : String(count);
   return (
     <span
-      className={cn('relative inline-flex h-10 w-10 items-center justify-center', className)}
+      className={cn(
+        'inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-gradient-to-b from-yellow-200 via-amber-300 to-orange-400 px-1.5 text-sm font-black leading-none text-red-700 shadow-[0_0_0_3px_rgba(253,224,71,0.7),0_6px_14px_rgba(245,158,11,0.45)]',
+        label.length > 2 && 'text-[11px]',
+        className
+      )}
       aria-label={`${label} unread updates`}
     >
-      <span className="absolute inset-0 rounded-full bg-red-600 shadow-sm" aria-hidden />
-      <Star className="relative h-7 w-7 fill-red-600 text-yellow-300" strokeWidth={2.25} aria-hidden />
-      <span className="absolute text-[11px] font-extrabold leading-none text-yellow-300 [text-shadow:0_1px_1px_rgba(0,0,0,0.65)]">
-        {label}
-      </span>
+      {label}
     </span>
   );
 }
