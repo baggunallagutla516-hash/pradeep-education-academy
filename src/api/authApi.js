@@ -41,4 +41,10 @@ export const authApi = {
   parents() {
     return api.get('/auth/parents');
   },
+  updates() {
+    return api.get('/auth/updates');
+  },
+  markUpdatesSeen(payload) {
+    return api.post('/auth/updates/seen', payload);
+  },
 };

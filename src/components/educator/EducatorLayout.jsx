@@ -1,5 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useEducatorAuth } from '../../context/EducatorAuthContext';
+import { educatorApi } from '../../api/educatorApi';
+import { EDUCATOR_UPDATE_ROUTES, useMarkSectionSeen } from '../updates/useMarkSectionSeen';
 import { EducatorSidebar, useEducatorSidebarExpanded } from './EducatorSidebar';
 import { LoadingState } from '../ui/LoadingState';
 import { ErrorState } from '../ui/ErrorState';
@@ -53,6 +55,7 @@ export function EducatorGuestRoute({ children }) {
 
 export function EducatorLayout() {
   const location = useLocation();
+  useMarkSectionSeen(location.pathname, educatorApi, EDUCATOR_UPDATE_ROUTES);
   const presenting = location.pathname.includes('/classroom');
   const [expanded, setExpanded] = useEducatorSidebarExpanded();
 

@@ -28,6 +28,12 @@ export const educatorApi = {
   onlineClasses() {
     return api.get('/educator/online-classes');
   },
+  updates() {
+    return api.get('/educator/updates');
+  },
+  markUpdatesSeen(payload) {
+    return api.post('/educator/updates/seen', payload);
+  },
   worksheets(params) {
     return api.get('/educator/worksheets', { params });
   },

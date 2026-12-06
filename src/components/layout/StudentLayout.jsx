@@ -1,4 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom';
+import { authApi } from '../../api/authApi';
+import { STUDENT_UPDATE_ROUTES, useMarkSectionSeen } from '../updates/useMarkSectionSeen';
 import { StudentSidebar, useSidebarExpanded } from './StudentSidebar';
 import { WhatsAppFab } from '../WhatsAppFab';
 import { VisitorTracker } from '../VisitorTracker';
@@ -10,6 +12,7 @@ function isQuizSession(pathname) {
 
 export function StudentLayout() {
   const { pathname } = useLocation();
+  useMarkSectionSeen(pathname, authApi, STUDENT_UPDATE_ROUTES);
   const [expanded, setExpanded] = useSidebarExpanded();
   const quizFocus = isQuizSession(pathname);
 
