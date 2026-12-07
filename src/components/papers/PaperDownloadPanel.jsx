@@ -17,10 +17,12 @@ function PriceBadge({ item }) {
   if (item.isPaymentPending || item.paymentStatus === 'pending') {
     return <Badge tone="ember">Awaiting admin</Badge>;
   }
+  const caption =
+    item.priceCaption && item.priceCaption !== item.priceLabel ? item.priceCaption : '';
   return (
     <Badge tone="ember">
       {item.priceLabel}
-      {item.priceCaption ? ` · ${item.priceCaption}` : ''}
+      {caption ? ` · ${caption}` : ''}
     </Badge>
   );
 }
